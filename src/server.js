@@ -1,3 +1,5 @@
+//basic proxy
+
 require("dotenv").config();
 const http = require("http");
 
@@ -18,6 +20,7 @@ const server = http.createServer(async (req, res) => {
 
   //url slicing
   const path = req.url.slice(ROUTE.prefix.length) || "/";
+  //express does this automatically and we can access it directly using req.url
 
   const upstream = await request(ROUTE.upstream + path, {method: req.method} /*ensures that the request is sent in the same http request*/);
   //request sent to the backend service
