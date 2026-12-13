@@ -12,7 +12,7 @@ function createCtx(req, res, route) {
     capture: false, //for cache plugin
     error: null,
     respond(status /*this is the status code*/, body, headers = {}){
-      if(res,headersSent) return;
+      if(res.headersSent) return;
       res.writeHead(status, {"content-type": "application/json", ...headers});
       res.end(JSON.stringify(body));
     },

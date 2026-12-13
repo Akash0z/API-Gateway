@@ -30,3 +30,5 @@ app.use((req, res) => {
 
 
 app.listen(port, () => console.log(`${name} service listening on ${port}`));
+
+//npm run dummy:orders
