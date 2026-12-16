@@ -50,14 +50,14 @@ const server = http.createServer(async (req, res) => {
   res.setHeader("x-request-id", ctx.requestId);
 
   //logging one line per request when the response finishes
-  /*
-  res.on("close", () => {
+  
+  res.on("close" /*response finishes and connection closes*/, () => {
     console.log(
       `${req.method} ${req.url} -> ${res.statusCode} ` +
       `${Date.now() - ctx.startTime}ms id=${ctx.requestId}`
     );
   });
-  */
+  
 
   try{
     await run(ctx, proxy); //proxy acts as the finalHandler function
