@@ -1,0 +1,1 @@
+module.exports = () => ({ name: "placeholder", handle: (ctx, next) => next() });
